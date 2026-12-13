@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paperweb"
+version = "0.1.0"
+description = "A local research library and knowledge network"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "PySide6-Essentials>=6.8,<7",
+    "pypdfium2>=5.0,<6",
+    "pypdf>=6,<8",
+    "networkx>=3.3,<4",
+    "scikit-learn>=1.5,<2",
+    "RapidFuzz>=3.9,<4",
+    "bibtexparser>=1.4,<2",
+    "citeproc-py>=0.9,<1",
+    "matplotlib>=3.9,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "PyInstaller>=6.11,<7"]
+
+[project.gui-scripts]
+paperweb = "paperweb.app:main"
+
+[tool.setuptools.packages.find]
+include = ["paperweb*"]
+
+[tool.setuptools.package-data]
+paperweb = ["assets/*", "assets/styles/*", "assets/licenses/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = ["paperweb"]
